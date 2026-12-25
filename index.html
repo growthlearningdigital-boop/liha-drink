@@ -1,0 +1,115 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Liha, du maïs à la gorgée</title><meta name="claude:search" content="Maquette du site de Liha, boisson togolaise au maïs. Une animation 3D au défilement mène du maïs à la bouteille, puis on choisit ses saveurs et on commande sur WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--br:#3a1a08;--or:#e8a01a;--cr:#fbf3e2;--sa:#f3e2bc;--gr:#2f5d2a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--cr);color:var(--br);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 14px}h2{font-size:clamp(30px,5vw,52px)}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button,.b{font:700 16px Figtree,sans-serif;min-height:46px;padding:10px 22px;border-radius:99px;border:2px solid var(--or);background:var(--or);color:var(--br);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.g{background:none;color:inherit;border-color:currentColor}:focus-visible{outline:3px solid var(--gr);outline-offset:3px}
+header{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 5vw;background:var(--cr)}header .l{height:52px}nav{display:flex;gap:26px;font-weight:600}#mb{display:none}
+.w{padding:88px 6vw;max-width:1280px;margin:auto}
+#film{height:420vh;background:#2a1205;color:var(--cr)}.pin{position:sticky;top:0;height:100svh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:6vw;top:50%;width:min(470px,88vw);transform:translateY(-50%);opacity:0;visibility:hidden;transition:.5s}.cap.on{opacity:1;visibility:visible}.cap h1,.cap h2{font-size:clamp(34px,5.4vw,66px)}
+.bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--or);transform:scaleX(0);transform-origin:left}
+#pour{height:320vh;background:var(--sa)}.pt{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(400px,88vw)}@media(max-width:800px){.pt{top:auto;bottom:80px;transform:none}}
+#shop{background:var(--sa)}.fl{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}.big{height:min(620px,75svh);margin:auto;border-radius:200px 200px 24px 24px;object-fit:cover}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabs button{background:none;border-color:var(--br)}.tabs button[aria-pressed=true]{background:var(--br);color:var(--cr)}
+.dk{background:var(--br);color:var(--cr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ph{display:grid;grid-template-columns:3fr 2fr;gap:16px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.feed{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.post{flex:0 0 270px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden}.post img{width:100%;height:270px;object-fit:cover}.post div{padding:12px 16px}
+details{border-bottom:1px solid #3a1a0844;padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:44px}
+#order{background:var(--gr);color:var(--cr)}.box{background:var(--cr);color:var(--br);border-radius:24px;padding:24px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}.row button{min-height:44px;width:44px;padding:0}
+input,select{width:100%;font:inherit;padding:11px 14px;border:1.5px solid #3a1a0866;border-radius:12px;margin:4px 0 10px;background:#fff;color:var(--br)}
+footer{background:#2a1205;color:var(--cr);padding:56px 6vw 100px}
+#dock{display:none}
+@media(max-width:800px){.fl,.two,.ph{grid-template-columns:1fr}.big{height:460px}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cr);padding:16px 6vw;flex-direction:column}nav.open{display:flex}#mb{display:inline-flex}header .c{display:none}.cap{top:auto;bottom:88px;transform:none;text-shadow:0 2px 12px #2a1205}
+#dock{display:flex;position:fixed;z-index:19;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<header><a href="#film"><img class="l" src="assets/logo.jpg" alt="Liha Original" style="mix-blend-mode:multiply"></a><nav id="nav"><a href="#shop">Saveurs</a><a href="#story">Histoire</a><a href="#life">En vie</a><a href="#faq">Questions</a></nav><a class="b c" href="#order">Commander (<span class="n">0</span>)</a><button id="mb" class="g" aria-expanded="false">Menu</button></header>
+<main>
+<section id="film"><div class="pin"><canvas id="cv" role="img" aria-label="Des grains de maïs forment une calebasse puis une bouteille Liha"></canvas>
+<div class="cap on"><h1>Du maïs de Mami Flora à votre gorgée.</h1><p>Boisson traditionnelle du Togo. Faites défiler pour suivre le grain.</p><a class="b" href="#shop">Choisir ma saveur</a></div>
+<div class="cap"><h2>Tout commence au champ.</h2><p>Le maïs, base de la recette.</p></div>
+<div class="cap"><h2>La grande calebasse.</h2><p>Mami Flora y puisait et offrait, généreusement.</p></div>
+<div class="cap"><h2>Aujourd’hui, en bouteille.</h2><p>100 % naturelle, sans colorants artificiels.</p><a class="b" href="#shop">Voir les 5 saveurs</a></div><div class="bar" id="bar"></div></div></section>
+<section id="pour"><div class="pin"><canvas id="pv" role="img" aria-label="La bouteille Liha se verse dans un verre"></canvas><div class="pt"><h2>Versez, c’est servi.</h2><p>Faites défiler pour remplir le verre.</p><a class="b" href="#shop">Changer de saveur</a></div></div></section>
+<section id="shop"><div class="w fl"><img id="big" class="big" alt=""><div><h2>Laquelle vous ressemble ?</h2><div class="tabs" id="tabs"></div><h3 id="fn"></h3><p id="fd"></p><p><b id="fp"></b> pour 250 ml</p><button id="add">Ajouter à ma commande</button></div></div></section>
+<section id="story" class="dk"><div class="w two"><div><h2>Une grand-mère, une recette, un petit-fils.</h2><p>Liha rend hommage à Mami Flora, dite Kpotina, qui offrait ce breuvage depuis sa grande calebasse. Son petit-fils, Alexandre Vienyiame, perpétue l’héritage.</p></div><img src="assets/cup.jpg" alt="Gobelets Liha" style="border-radius:24px"></div></section>
+<section id="life"><div class="w"><h2>Liha là où l’on partage.</h2><div class="ph"><img src="assets/stand.jpg" alt="Stand Liha dans un festival"><img src="assets/fem.jpg" alt="Visuel Liha pour le 8 mars"></div>
+<h2 style="margin-top:64px">Sur nos réseaux</h2><p>Emplacements prêts pour vos publications Instagram, TikTok et Facebook.</p><div class="feed" id="feed"></div></div></section>
+<section id="faq"><div class="w"><h2>Vos questions</h2><details><summary>Qu’est-ce que Liha ?</summary>Une boisson traditionnelle à base de maïs, en cinq saveurs.</details><details><summary>Comment commander ?</summary>Ajoutez vos bouteilles, indiquez votre quartier, puis envoyez le message sur WhatsApp.</details><details><summary>Comment conserver la bouteille, et combien de temps ?</summary>[À compléter par Liha]</details><details><summary>Où livrez-vous ?</summary>[Zones et tarifs à compléter]</details></div></section>
+<section id="order"><div class="w two"><div><h2>Votre commande part sur WhatsApp.</h2><p>Les prix et les frais de livraison vous sont confirmés avant paiement. Mobile money et carte arriveront en phase 2.</p></div><form class="box" id="f"><div id="sum"></div><label>Nom<input name="nom" required autocomplete="name"></label><label>Téléphone<input name="tel" type="tel" required minlength="8" autocomplete="tel"></label><label>Mode<select name="mode"><option>Livraison</option><option>Retrait</option></select></label><label>Quartier et ville<input name="lieu" required></label><button style="width:100%">Commander sur WhatsApp</button><p id="msg" role="status"></p></form></div></section>
+</main>
+<footer><h3>Liha Original</h3><p>WhatsApp : +228 90 00 11 22<br>Adresse, e-mail et points de vente : à compléter<br>www.lihaoriginal.com</p></footer>
+<a class="b" id="dock" href="#order">Ma commande (<span class="n">0</span>)</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// À COMPLÉTER : numéro, prix (FCFA), publications
+const CFG={video:{pour:''},wa:'22890001122',posts:[['assets/stand.jpg','Au festival'],['assets/fem.jpg','Journée des femmes'],['assets/cup.jpg','À emporter']]};
+const F=[['n','Nature','Le goût d’origine, celui du maïs.',0,'assets/card_n.jpg','assets/lab_n.jpg'],['g','Gingembre','Le maïs, relevé au gingembre.',0,'assets/card_g.jpg','assets/lab_g.jpg'],['m','Lait','Onctueuse et douce.',0,'assets/card_m.jpg','assets/lab_m.jpg'],['v','Vanille','Ronde et parfumée.',0,'assets/card_v.jpg','assets/lab_v.jpg'],['c','Citron','Fraîche et acidulée.',0,'assets/card_c.jpg','assets/lab_c.jpg']];
+const $=i=>document.getElementById(i),qty={},price=p=>p?p.toLocaleString('fr-FR')+' FCFA':'Prix à confirmer';let cur=0,onFlavor=()=>{};
+function pick(i){cur=i;const f=F[i];$('big').src=f[4];$('big').alt='Liha '+f[1];$('fn').textContent='Liha '+f[1];$('fd').textContent=f[2];$('fp').textContent=price(f[3]);[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));onFlavor(i)}
+F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f[1];b.onclick=()=>pick(i);$('tabs').append(b)});
+function cart(){const s=$('sum');s.textContent='';let n=0;F.forEach((f,i)=>{const q=qty[i];if(!q)return;n+=q;const r=document.createElement('div');r.className='row';r.innerHTML=`<span>${q} × ${f[1]}</span><span><button type="button" class="g" aria-label="Retirer une ${f[1]}">−</button> <button type="button" class="g" aria-label="Ajouter une ${f[1]}">+</button></span>`;const[a,b]=r.querySelectorAll('button');a.onclick=()=>{qty[i]--;cart()};b.onclick=()=>{qty[i]++;cart()};s.append(r)});if(!n)s.textContent='Votre commande est vide. Choisissez une saveur plus haut.';document.querySelectorAll('.n').forEach(e=>e.textContent=n)}
+$('add').onclick=()=>{qty[cur]=(qty[cur]||0)+1;cart();$('add').textContent='Ajoutée';setTimeout(()=>$('add').textContent='Ajouter à ma commande',1200)};
+$('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),l=F.map((f,i)=>qty[i]?`• ${qty[i]} × Liha ${f[1]}`:'').filter(Boolean);if(!l.length){$('msg').textContent='Ajoutez au moins une saveur.';return}
+const url='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(['Bonjour Liha, je souhaite commander :',...l,'Nom : '+d.nom,'Téléphone : '+d.tel,d.mode+' : '+d.lieu].join('\n'));$('msg').innerHTML='';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir WhatsApp pour envoyer';a.style.fontWeight=700;$('msg').append(a);a.click()};
+CFG.posts.forEach(([src,t])=>{$('feed').insertAdjacentHTML('beforeend',`<article class="post"><img src="${src}" alt=""><div><b>${t}</b><br>Légende et lien à ajouter</div></article>`)});
+$('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>$('nav').classList.remove('open');
+pick(0);cart();
+// Bouteille réaliste, profil relevé sur les photos
+const LIQ=[0x2a1206,0xa9601f,0xe6cfa0,0xe8d29b,0x6b3a12],tl={load:u=>new THREE.TextureLoader().load(u)},tx=[];
+const tex=u=>{const x=tl.load(u);x.encoding=THREE.sRGBEncoding;x.anisotropy=8;return x},label=i=>tx[i]=tx[i]||tex(F[i][5]);
+function studio(R){const T=THREE,s=new T.Scene();s.background=new T.Color(0x6b5a48);[[-6,1,3,2,9],[6,2,1,1.2,9],[0,7,2,8,3],[3,0,-6,6,6]].forEach(([x,y,z,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:0xffffff,side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)});return new T.PMREMGenerator(R).fromScene(s,.03).texture}
+function mk(env){const T=THREE,g=new T.Group(),mats=[],add=(geo,m,y=0)=>{m.userData.o=m.opacity;mats.push(m);const x=new T.Mesh(geo,m);x.position.y=y;g.add(x);return x},
+lathe=a=>new T.LatheGeometry(a.map(p=>new T.Vector2(p[0],p[1])),72),std=o=>new T.MeshStandardMaterial(Object.assign({envMap:env,transparent:true},o));
+const liq=std({roughness:.18,envMapIntensity:.55});add(lathe([[0,-1.87],[.6,-1.87],[.67,-1.78],[.67,.95],[.6,1.14],[.42,1.3],[.38,1.42],[0,1.42]]),liq);
+const labs=[0,Math.PI].map(r=>{const q=new T.CylinderGeometry(.705,.705,2.71,64,1,true,-Math.PI/2,Math.PI),u=q.attributes.uv,p=q.attributes.position;for(let i=0;i<u.count;i++)u.setX(i,.5+.5*Math.sin(Math.atan2(p.getX(i),p.getZ(i))));const m=new T.MeshBasicMaterial({transparent:true,toneMapped:false});add(q,m,-.365).rotation.y=r;return m});
+add(lathe([[0,-1.92],[.6,-1.92],[.69,-1.86],[.71,-1.75],[.71,.99],[.66,1.17],[.48,1.34],[.43,1.42],[.43,1.56]]),std({color:0xffffff,roughness:.03,metalness:.9,opacity:.16,depthWrite:false,envMapIntensity:1.6}));
+const metal=std({color:0xc9c9c6,metalness:1,roughness:.28}),cap=new T.Group();g.add(cap);
+const part=(geo,y)=>{const x=add(geo,metal,y);cap.add(x)};metal.userData.o=1;part(new T.CylinderGeometry(.46,.46,.34,72),1.75);[1.6,1.66,1.9].forEach(y=>{const q=new T.TorusGeometry(.46,.018,8,72);q.rotateX(Math.PI/2);part(q,y)});
+return{g,cap,set(i){liq.color.setHex(LIQ[i]).convertSRGBToLinear();labs.forEach(m=>{m.map=label(i);m.needsUpdate=true})},fade(f){mats.forEach(m=>m.opacity=m.userData.o*f)}}}
+// Versement dans le verre, piloté au défilement
+function pour(){const T=THREE,cv=$('pv'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=T.sRGBEncoding;R.setClearColor(0xf3e2bc);
+const env=studio(R),S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,60),W=new T.Group();S.add(W,new T.HemisphereLight(0xffffff,0x8a6a40,.7));
+const b=mk(env),piv=new T.Group();b.g.scale.setScalar(.8);b.g.position.y=-1.54;piv.add(b.g);W.add(piv);
+const liq=new T.MeshStandardMaterial({envMap:env,roughness:.15,envMapIntensity:.6,side:2});
+const body=new T.Mesh(new T.BufferGeometry(),liq),stream=new T.Mesh(new T.BufferGeometry(),liq),top=new T.Mesh(new T.CircleGeometry(1,64,0,Math.PI*2),liq),ring=[];
+const sg=new T.RingGeometry(.001,1,64,10);top.geometry=sg;sg.rotateX(-Math.PI/2);W.add(body,stream,top);
+const glass=new T.Mesh(new T.LatheGeometry([[0,-2.55],[.64,-2.55],[.68,-2.45],[.92,-.35],[.95,-.3]].map(p=>new T.Vector2(...p)),72),new T.MeshStandardMaterial({envMap:env,metalness:.9,roughness:.02,transparent:true,opacity:.22,depthWrite:false,side:2,envMapIntensity:1.7}));W.add(glass);
+const lg=new T.Mesh(new T.CylinderGeometry(.87,.8,.75,48,1,true,-.65,1.3),new T.MeshBasicMaterial({map:tex('assets/logo.jpg'),blending:T.MultiplyBlending,transparent:true,depthWrite:false,toneMapped:false}));lg.position.y=-1.35;W.add(lg);
+const drop=new T.InstancedMesh(new T.SphereGeometry(.03,8,8),liq,36),d=new T.Object3D();drop.frustumCulled=false;W.add(drop);
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const m=w<800;C.position.set(0,.4,m?17:11.5);C.lookAt(0,-.3,0);W.position.set(m?-.8:1.3,m?.7:0,0)};addEventListener('resize',size);size();
+const sm=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x)},still=matchMedia('(prefers-reduced-motion:reduce)');let p=0,vis=false,last=-1;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('pour'));
+const prg=()=>Math.min(Math.max(-$('pour').getBoundingClientRect().top/($('pour').offsetHeight-innerHeight),0),1);
+(function loop(ms){requestAnimationFrame(loop);if(!vis)return;const t=still.matches?0:ms/1000;p+=((still.matches?.6:prg())-p)*(still.matches?1:.07);
+if(cur!==last){last=cur;b.set(cur);liq.color.setHex(LIQ[cur]).convertSRGBToLinear()}
+const k=sm(p/.26)*(1-sm((p-.8)/.18)),fill=sm((p-.25)/.55),head=sm((p-.22)/.08),tail=sm((p-.78)/.08),lv=-2.45+fill*1.8,rad=y=>.65+(y+2.45)*.113;
+piv.position.set(1.9-1.65*k,-.2+1.25*k,0);piv.rotation.z=1.92*k;b.cap.position.y=sm(p/.08)*.6;b.cap.visible=p<.08;
+body.visible=top.visible=fill>.005;if(body.visible){body.geometry.dispose();body.geometry=new T.CylinderGeometry(rad(lv),rad(-2.45),lv+2.45,64,1,true);body.position.y=(lv-2.45)/2}
+const on=head>0&&tail<1,a=sg.attributes.position,amp=on?.045:.006;for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getZ(i),r=Math.hypot(x+.15,z);a.setY(i,Math.sin(r*22-t*9)*amp*(1-Math.min(r,1)))}a.needsUpdate=true;sg.computeVertexNormals();top.position.y=lv;top.scale.setScalar(rad(lv));
+stream.visible=on;if(on){const m=piv.position,c=new T.QuadraticBezierCurve3(new T.Vector3(m.x,m.y,0),new T.Vector3(m.x-.42,m.y+.02,0),new T.Vector3(-.15,lv,0)),pts=[];for(let i=0;i<=30;i++){const u=tail+(head-tail)*i/30,v=c.getPoint(u);v.x+=Math.sin(u*14-t*11)*.014*u;pts.push(v)}stream.geometry.dispose();stream.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.075*(1-.6*tail),12)}
+drop.visible=on&&head>.98;for(let i=0;i<36;i++){const u=(t*1.6+i/36)%1,an=i*2.4;d.position.set(-.15+Math.cos(an)*u*.35,lv+Math.sin(u*Math.PI)*(.1+(i%5)*.05),Math.sin(an)*u*.35);d.scale.setScalar(1-u);d.updateMatrix();drop.setMatrixAt(i,d.matrix)}drop.instanceMatrix.needsUpdate=true;
+R.render(S,C)})(0)}
+// Three.js : grains -> champ -> calebasse -> bouteille
+const caps=[...document.querySelectorAll('.cap')],prog=()=>Math.min(Math.max(-$('film').getBoundingClientRect().top/($('film').offsetHeight-innerHeight),0),1);
+function ui(p){const k=p<.14?0:p<.42?1:p<.72?2:3;caps.forEach((c,i)=>c.classList.toggle('on',i==k));$('bar').style.transform=`scaleX(${p})`}
+addEventListener('scroll',()=>ui(prog()),{passive:true});
+try{const T=THREE,R=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=T.sRGBEncoding;
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,60),G=new T.Group();S.add(G,new T.HemisphereLight(0xfff0d0,0x4a2208,.9));const L=new T.DirectionalLight(0xffffff,.8);L.position.set(3,4,5);S.add(L);
+const N=innerWidth<800?1400:2600,rnd=Math.random,V=(x,y,z)=>new T.Vector3(x,y,z),TAU=Math.PI*2;
+const field=[],bowl=[],bot=[],rad=y=>y<.99?.7:y<1.4?.7-(y-.99)*.66:.43;
+for(let i=0;i<N;i++){const s=i%90,x=(s%15-7)*.52,z=Math.floor(s/15)*-.7+1,h=rnd();field.push(V(x+(rnd()-.5)*(h>.7?.22:.05),-2+h*2.6,z+(rnd()-.5)*.1));
+const a=rnd()*TAU;if(i%3){const t=Math.acos(rnd());bowl.push(V(Math.sin(t)*Math.cos(a)*1.7,-Math.cos(t)*1.5+.3,Math.sin(t)*Math.sin(a)*1.7))}else{const r=Math.sqrt(rnd())*1.6;bowl.push(V(Math.cos(a)*r,.15+Math.sin(r*6)*.04,Math.sin(a)*r))}
+const y=-1.9+rnd()*3.8;bot.push(V(Math.cos(a)*rad(y),y,Math.sin(a)*rad(y)))}
+const M=new T.MeshStandardMaterial({color:0xf0ab22,roughness:.4,emissive:0x3a1f00,transparent:true}),I=new T.InstancedMesh(new T.SphereGeometry(.035,7,7),M,N);I.frustumCulled=false;G.add(I);
+const bt=mk(studio(R)),B=bt.g;onFlavor=bt.set;bt.set(cur);G.add(B);
+const size=()=>{const w=$('cv').clientWidth,h=$('cv').clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const m=w<800;C.position.set(0,0,m?15:10);G.position.set(m?0:2.2,m?1.3:0,0)};addEventListener('resize',size);size();
+const still=matchMedia('(prefers-reduced-motion:reduce)'),d=new T.Object3D(),sm=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x)};let p=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('film'));
+(function loop(ms){requestAnimationFrame(loop);if(!vis)return;const t=still.matches?0:ms/1000;p+=(prog()-p)*(still.matches?1:.09);const a=sm((p-.32)/.18),b=sm((p-.64)/.14),f=sm((p-.8)/.12);
+for(let i=0;i<N;i++){d.position.copy(field[i]).lerp(bowl[i],a).lerp(bot[i],b);d.position.x+=Math.sin(t*1.3+i)*.02*(1-b);d.position.y+=Math.sin(a*Math.PI)*((i%9)*.09)+Math.sin(b*Math.PI)*((i%7)*.08);d.scale.set(1,1.4,1);d.updateMatrix();I.setMatrixAt(i,d.matrix)}
+I.instanceMatrix.needsUpdate=true;M.opacity=1-f;I.visible=f<.99;B.visible=f>.01;bt.fade(f);B.rotation.y=(1-f)*-2+f*Math.sin(t*.45)*Math.PI*.7;G.rotation.y=(a*(1-b))*t*.12%TAU;C.lookAt(0,0,0);R.render(S,C)})(0)}
+catch(e){$('film').style.height='100svh';$('cv').replaceWith(Object.assign(new Image(),{src:F[0][4],alt:'Liha Nature',style:'position:absolute;right:5vw;top:12%;height:76%'}))}
+ui(prog());
+try{const v=CFG.video.pour;if(v){$('pv').replaceWith(Object.assign(document.createElement('video'),{src:v,autoplay:true,muted:true,loop:true,playsInline:true,style:'width:100%;height:100%;object-fit:cover'}))}else pour()}catch(e){$('pour').hidden=true}
+</script></body></html>
